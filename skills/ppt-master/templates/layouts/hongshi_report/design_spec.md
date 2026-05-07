@@ -77,7 +77,7 @@ Directory-page digits inside red number squares must use `#FFFFFF`.
 | **Body copy size** | Normal middle-body text | 16-18 pt target range |
 | **Body subheading / table title** | Middle-body subheading or table title | 14-16 pt target range, bold |
 | **Compact table/body text** | Dense body or table cell text | 12-14 pt target range, regular |
-| **Footer small title** | Bottom-right `01 XXXXXX` pattern | Microsoft YaHei, bold, white, right-aligned |
+| **Footer small title** | Bottom-right `01 章节标题` chapter number + chapter title pattern | Microsoft YaHei, bold, white, right-aligned |
 
 ## V. Page Structure
 
@@ -96,8 +96,8 @@ Normal content pages preserve only the source template chrome:
 - top title hierarchy in Microsoft YaHei / 微软雅黑;
 - top-right HONGSHI logo;
 - bottom white-to-red gradient footer band;
-- bottom-right page-number / small-title text as a single right-aligned element
-  such as `01 XXXXXX`.
+- bottom-right chapter-number / chapter-title text as a single right-aligned
+  element such as `01 章节标题`.
 
 ### Flexible Body
 

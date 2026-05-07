@@ -55,8 +55,8 @@ as visual inspiration or silently fall back to free design.
 - Normal content pages lock only the top and bottom chrome:
   - top red strip, light-red accent, Microsoft YaHei / 微软雅黑 title hierarchy,
     top-right HONGSHI logo;
-  - bottom white-to-red gradient footer, with the right-side `01 XXXXXX`
-    page-number / small-title pattern as one right-aligned text element.
+  - bottom white-to-red gradient footer, with the right-side `01 章节标题`
+    chapter-number / chapter-title pattern as one right-aligned text element.
 - The middle content region stays flexible and editable. Use text, image-text
   layouts, diagrams, charts, or tables according to the actual page content.
 - Recommended middle-body typography: body copy 16-18 pt regular; subheadings

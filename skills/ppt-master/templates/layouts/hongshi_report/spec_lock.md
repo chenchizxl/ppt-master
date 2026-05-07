@@ -44,7 +44,8 @@
 - top_title_size_range: 24-28 pt
 - top_right_logo: HONGSHI
 - bottom_footer: white-to-red gradient band
-- bottom_page_number_pattern: 01 XXXXXX
+- bottom_page_number_pattern: 01 章节标题
+- bottom_footer_semantic: chapter number + chapter title
 - middle_body_rule: flexible blank region; no required table/grid/sample text
 
 ## cover_page_rules
@@ -96,7 +97,8 @@
 ## content_footer
 - source_slide: original slide 7
 - footer_small_title_element: single right-aligned text element
-- footer_small_title_text: 01 XXXXXX
+- footer_small_title_text: 01 章节标题
+- footer_small_title_semantic: chapter number + chapter title
 - footer_small_title_style: Microsoft YaHei, bold, white, 24 pt source / 28.8 px normalized
 - footer_small_title_export_fix: native exporter estimates this right-aligned text box too narrowly; postprocess final PPTX to source-equivalent x=7764018 y=6366510 cx=4085844 cy=450971 EMU
 

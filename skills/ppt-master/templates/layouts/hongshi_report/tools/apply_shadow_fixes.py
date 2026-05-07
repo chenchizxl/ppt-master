@@ -58,7 +58,7 @@ PIC_SHADOWS = {
 FOOTER_TEXT_BOXES = {
     # Source slide 7 footer title box, scaled from 10 x 5.625 in to 13.333 x 7.5 in.
     4: {
-        "text": "01 XXXXXX",
+        "text": "01 章节标题",
         "x": 7764018,
         "y": 6366510,
         "cx": 4085844,
