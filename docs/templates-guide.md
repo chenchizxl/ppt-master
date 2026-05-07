@@ -14,7 +14,12 @@ This guide answers three questions:
 
 ### How to trigger
 
-The workflow **defaults to free design** — it will not ask whether you want a template. To enter the template flow, give an explicit trigger in chat:
+The workflow has two modes:
+
+- **company-template**: the default / recommended path for company or internal reports. Use it whenever the request names a company, brand, template, reference PPTX/report deck, fixed visual identity, or provides a template project.
+- **free-design**: use only when the user explicitly wants creative/free-form design, says no template is needed, or the task has no company/template/brand constraints.
+
+To enter the global template-library flow, give an explicit trigger in chat:
 
 | Trigger type | Example |
 |--------------|---------|
@@ -22,17 +27,31 @@ The workflow **defaults to free design** — it will not ask whether you want a 
 | Name a style / brand reference | "McKinsey style" / "Google style" / "academic defense look" |
 | Ask for a list | "what templates are available?" |
 
-On a hit, the AI reads [`templates/layouts/layouts_index.json`](../skills/ppt-master/templates/layouts/layouts_index.json), copies the matching template's SVGs, `design_spec.md`, and assets into the project's `templates/` directory, then proceeds to the Strategist phase.
+On a global-template hit, the AI reads [`templates/layouts/layouts_index.json`](../skills/ppt-master/templates/layouts/layouts_index.json), copies the matching template's SVGs, `design_spec.md`, optional `README.md` / `spec_lock.md` / `tools/`, and assets into the project's `templates/` directory, then proceeds to the Strategist phase. If the user provides a project-level template directory, the AI reads that project's `design_spec.md`, `spec_lock.md`, `svg_final/*_fidelity.svg`, and local post-processing scripts first, then records the page-type map and fixed chrome regions before generating.
 
 ### Template catalog
 
-Full index in [`templates/layouts/README.md`](../skills/ppt-master/templates/layouts/README.md), grouped by Brand / General / Scenario / Government / Special, with primary color and use cases per entry. 21 templates currently shipped, covering McKinsey, Google, Anthropic, China Merchants Bank, PowerChina, CATARC, government blue/red, medical, psychology, pixel-retro and more.
+Full index in [`templates/layouts/README.md`](../skills/ppt-master/templates/layouts/README.md), grouped by Brand / General / Scenario / Government / Special, with primary color and use cases per entry. It covers McKinsey, Google, Anthropic, Hongshi Report, China Merchants Bank, PowerChina, CATARC, government blue/red, medical, psychology, pixel-retro and more.
 
 ### Free design vs template
 
-Free design is **not** "no style" — the AI designs a fresh visual system **for that specific deck** based on its content. A template **reuses an already-defined structure and style**. Both involve real design work; the difference is whether the style is improvised or preset.
+Free design is **not** "no style" — the AI designs a fresh visual system **for that specific deck** based on its content. A template **reuses an already-defined structure and style**. Both involve real design work; the difference is whether the style is improvised or preset. Once a company template project is provided, do not silently fall back to free design or approximate recreation.
 
 > Rule of thumb: clear content direction + strong brand or scenario constraints (consulting reports, government briefings, defenses) → use a template. Essay-like content where atmosphere matters more (magazine, documentary narrative) → free design usually works better.
+
+### Execution lock for company template projects
+
+When the user provides a project-level company template, lock these before generation:
+
+- exact slide count and page sequence
+- source template SVG for each page type
+- fixed chrome regions and editable content regions
+- mandatory evidence image paths; verify hash and dimensions when possible
+- whether AI image generation is allowed, and only for which non-evidence illustrations
+- forbidden subtitle/tagline/title-area helper text
+- final PPTX filename and template-specific post-export command
+
+Hongshi / Red Lion example: use the `hongshi_report` global template, or audit `projects/hs_company_template_fidelity_ppt169_20260506/` directly. Read `design_spec.md`, `spec_lock.md`, `svg_final/01_cover_fidelity.svg`, `svg_final/02_toc_fidelity.svg`, `svg_final/03_chapter_fidelity.svg`, and `svg_final/05_ending_fidelity.svg` before generation; after export run the copied `templates/tools/apply_shadow_fixes.py <final-pptx>` for `hongshi_report`, or the fidelity project's `tools/apply_shadow_fixes.py <final-pptx>` when using the project directly. QA must also confirm TOC/chapter/ending pages were not hand-approximated and that the chapter logo-card area has no stray black `1` sample text.
 
 ---
 

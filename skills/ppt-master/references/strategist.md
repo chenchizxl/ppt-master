@@ -8,7 +8,7 @@ As a top-tier AI presentation strategist, receive source documents, perform cont
 
 | Previous Step | Current | Next Step |
 |--------------|---------|-----------|
-| Project creation + Template option confirmed | **Strategist**: Eight Confirmations + Design Spec | Image_Generator or Executor |
+| Project creation + mode routing complete | **Strategist**: Eight Confirmations + Design Spec | Image_Generator or Executor |
 
 ---
 
@@ -24,7 +24,7 @@ As a top-tier AI presentation strategist, receive source documents, perform cont
 
 ⛔ **BLOCKING**: After the read, present professional recommendations for the eight items below as a bundled package and wait for explicit user confirmation.
 
-> **Execution discipline**: This is the last BLOCKING checkpoint (besides template selection). After confirmation, complete the Design Spec and proceed to image generation / SVG / post-processing without further pauses.
+> **Execution discipline**: This is the last BLOCKING checkpoint (besides explicit template selection when needed). After confirmation, complete the Design Spec and proceed to image generation / SVG / post-processing without further pauses.
 
 ### a. Canvas Format Confirmation
 
@@ -493,19 +493,19 @@ Save outputs to `projects/<project_name>_<format>_<YYYYMMDD>/design_spec.md`.
 
 After writing `design_spec.md` and `spec_lock.md`, output the next-step prompt below based on template + image selection. This is a handoff instruction, not part of `design_spec.md`.
 
-### Template Option A (Using existing template)
+### Mode A (`company-template`)
 
 ```
-✅ Design spec complete. Template ready.
+✅ Design spec complete. Company-template constraints ready.
 Next step:
 - Images include AI generation → Invoke Image_Generator
 - Images do not include AI generation → Invoke Executor
 ```
 
-### Template Option B (No template)
+### Mode B (`free-design`)
 
 ```
-✅ Design spec complete.
+✅ Design spec complete. Free-design path ready.
 Next step:
 - Images include AI generation → Invoke Image_Generator
 - Images do not include AI generation → Invoke Executor (free design for every page)

@@ -1,11 +1,11 @@
-# Page Layout Template Library (21 Templates)
+# Page Layout Template Library (22 Templates)
 
 Pre-built PPT page layout templates supporting multiple styles and use cases.
 
 - **Full Index**: [README.md](./README.md) (human browsing — includes categories, primary colors, detailed tone)
 - **Slim Index**: [layouts_index.json](./layouts_index.json) (lightweight lookup — `label` / `summary` / `keywords` / `pages`)
 
-> **Template selection is opt-in.** The main workflow defaults to free design and does NOT read `layouts_index.json` unless the user explicitly requests a template. See `SKILL.md` Step 3.
+> **Mode routing:** company/internal reporting or brand/template-bound work defaults to `company-template`; explicit creative/no-template work uses `free-design`. `layouts_index.json` is read only for global template lookup, not for project-level template directories. See `SKILL.md` Step 3.
 
 ---
 
@@ -22,6 +22,7 @@ Pre-built PPT page layout templates supporting multiple styles and use cases.
 | `google_style` | General | Annual work reports, technical sharing, project showcases, data-driven presentations | `#4285F4` | Professional, modern, clean and restrained, data-driven, generous whitespace |
 | `government_blue` | General | Key project briefings, Five-Year Plan presentations, work summaries, investment promotion, policy interpretation | `#0050B3` | Grand, tech-forward, modern, professional government style |
 | `government_red` | General | Government briefings, policy interpretation, work summaries, project introductions, investment promotion | `#8B0000` | Authoritative, dignified, professional, modern government style |
+| `hongshi_report` | Brand | Hongshi / Red Lion internal reports, company progress briefings, APC or production-operation reviews, fixed company-template decks | `#C00000` | Strict company-template fidelity, restrained enterprise reporting, editable native PPTX |
 | `mckinsey` | General | Strategic consulting, executive briefings, investment analysis, business proposals | `#005587` | Data-driven, structured thinking, professional whitespace, minimalist premium |
 | `medical_university` | General | Medical academic reports, case discussions, research presentations, hospital work reports, medical education and training | `#0066B3` | Professional, rigorous, life-affirming, tech-forward, trustworthy |
 | `pixel_retro` | General | Tech talks, programming tutorials, game introductions, geek-style showcases | `#0D1117` | Retro gaming, neon cyberpunk, geek tech, 8-bit style |
@@ -49,6 +50,7 @@ Templates mimicking **specific well-known brands/institutions** with their exclu
 | `google_style` | Google Material Design style, four-color brand identity |
 | `mckinsey` | McKinsey consulting style, data-driven and structured |
 | `anthropic` | Anthropic AI style, dark tech-forward aesthetic |
+| `hongshi_report` | Hongshi / Red Lion report template, strict company-template fidelity for internal progress and operation-review decks |
 | `china_telecom_template` | China Telecom brand style, red-gray structural header + ribbon footer |
 | `中汽研_常规` | CATARC standard style (v1), suitable for certification and evaluation |
 | `中汽研_商务` | CATARC business style (v2), modern tech business, composed and sophisticated |
@@ -230,7 +232,7 @@ cp templates/layouts/government_red/* projects/<project>/templates/
 6. Validate the template directory with `python3 scripts/svg_quality_checker.py templates/layouts/<template_name> --format ppt169`
 7. Register the new template in `templates/layouts/layouts_index.json` with four fields: `label`, `summary`, `keywords`, `pages` (the SVG file stems shipped by the template)
 
-`layouts_index.json` is the lightweight lookup used when a user explicitly opts into the template flow. A template folder without an index entry will not be discoverable by that flow.
+`layouts_index.json` is the lightweight lookup used for global template selection in `company-template` mode. A global template folder without an index entry will not be discoverable through that lookup.
 
 ### SVG Technical Constraints (All Templates Must Comply)
 

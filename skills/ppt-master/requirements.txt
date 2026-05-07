@@ -8,6 +8,13 @@
 #   pip install -r requirements.txt
 
 # ─────────────────────────────────────────────────────────────
+# Template registration / 模板注册 (skills/ppt-master/scripts/register_template.py)
+# ─────────────────────────────────────────────────────────────
+# Parses design_spec.md YAML frontmatter for layouts_index.json registration.
+# 用于解析 design_spec.md 的 YAML frontmatter 并注册到 layouts_index.json。
+PyYAML>=6.0.0
+
+# ─────────────────────────────────────────────────────────────
 # SVG to PPTX tool / SVG 转 PPTX 工具 (skills/ppt-master/scripts/svg_to_pptx.py)
 # ─────────────────────────────────────────────────────────────
 # Batch-convert SVG files to PowerPoint presentations.

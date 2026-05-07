@@ -11,7 +11,7 @@ description: >
 
 > AI-driven multi-format SVG content generation system. Converts source documents into high-quality SVG pages through multi-role collaboration and exports to PPTX.
 
-**Core Pipeline**: `Source Document → Create Project → Template Option → Strategist → [Image_Generator] → Executor → Post-processing → Export`
+**Core Pipeline**: `Source Document → Create Project → Mode Routing → Strategist → [Image_Generator] → Executor → Post-processing → Export`
 
 > [!CAUTION]
 > ## 🚨 Global Execution Discipline (MANDATORY)
@@ -126,28 +126,96 @@ Import source content (choose based on the situation):
 
 ---
 
-### Step 3: Template Option
+### Step 3: Mode Routing
 
 🚧 **GATE**: Step 2 complete; project directory structure is ready.
 
-**Default — free design.** Proceed directly to Step 4. Do NOT query `layouts_index.json`. Do NOT ask the user an A/B template-vs-free-design question.
+Choose one execution mode before Step 4:
 
-**Template flow is opt-in.** Enter it only when an explicit trigger appears in the user's prior messages:
+| Mode | When to use | Rule |
+|------|-------------|------|
+| `company-template` | **Default / recommended** for normal company or internal reporting tasks, and any request that names a company, brand, report template, reference PPTX/deck, existing template project, or fixed visual identity | Treat the template as a strict source of page geometry, fixed chrome, post-processing, and QA rules. Once a template project is provided, NEVER silently fall back to approximate/free design. |
+| `free-design` | User explicitly asks for creative/free-form design, says no template is needed, or there are no company/template/brand constraints | Preserve the original creative workflow. Do not require company-template checks such as template SVG coordinate matching or template-specific PPTX post-processing. |
+
+Do NOT ask an A/B template-vs-free-design question when the mode is clear from the user's request. If the user mentions a company/template/brand/report deck, select `company-template` and continue with the template intake below.
+
+#### `company-template` intake
 
 1. Names a specific template (e.g., "用 mckinsey 模板" / "use the academic_defense template")
 2. Names a style / brand reference that maps to a template (e.g., "McKinsey 那种" / "Google style" / "学术答辩样式")
 3. Asks what templates exist (e.g., "有哪些模板可以用")
+4. Provides a project-level template directory (e.g., a company template fidelity project)
 
-When triggered: read `${SKILL_DIR}/templates/layouts/layouts_index.json`, resolve the match (or list options for trigger 3), and copy:
+For triggers 1-3: read `${SKILL_DIR}/templates/layouts/layouts_index.json`, resolve the match (or list options for trigger 3), and copy:
 
 ```bash
 cp ${SKILL_DIR}/templates/layouts/<template_name>/*.svg <project_path>/templates/
 cp ${SKILL_DIR}/templates/layouts/<template_name>/design_spec.md <project_path>/templates/
+cp ${SKILL_DIR}/templates/layouts/<template_name>/README.md <project_path>/templates/ 2>/dev/null || true
+cp ${SKILL_DIR}/templates/layouts/<template_name>/spec_lock.md <project_path>/templates/ 2>/dev/null || true
+cp -R ${SKILL_DIR}/templates/layouts/<template_name>/tools <project_path>/templates/ 2>/dev/null || true
 cp ${SKILL_DIR}/templates/layouts/<template_name>/*.png <project_path>/images/ 2>/dev/null || true
 cp ${SKILL_DIR}/templates/layouts/<template_name>/*.jpg <project_path>/images/ 2>/dev/null || true
 ```
 
-**Soft hint (non-blocking).** When content is an obvious strong match for an existing template (e.g., academic defense, government report, McKinsey-style deck) AND no template trigger fired, emit a single-sentence notice and continue without waiting:
+Then read the copied `design_spec.md`; also read `README.md` / `spec_lock.md`
+when present, and lock any template-specific export/post-processing commands
+before the Strategist phase.
+
+For trigger 4: read the provided template project before Strategist. Record a template audit in the current project notes or design plan:
+
+- map each required page type to a source template SVG
+- identify fixed chrome regions that must retain source geometry
+- identify editable/free content regions
+- detect source-template artifacts before generation
+- lock any template-specific export/post-processing commands
+
+**Hongshi / Red Lion concrete example**:
+
+```text
+Global template id: hongshi_report
+Future invocation: "use the hongshi_report template" / "使用 hongshi_report 模板"
+
+Template project: projects/hs_company_template_fidelity_ppt169_20260506/
+Read:
+- design_spec.md
+- spec_lock.md
+- svg_final/01_cover_fidelity.svg
+- svg_final/02_toc_fidelity.svg
+- svg_final/03_chapter_fidelity.svg
+- svg_final/05_ending_fidelity.svg
+- tools/apply_shadow_fixes.py
+Page mapping:
+- cover → 01_cover_fidelity.svg
+- toc → 02_toc_fidelity.svg
+- chapter divider → 03_chapter_fidelity.svg
+- ending → 05_ending_fidelity.svg
+- body pages → preserve fixed header/logo/red strip/footer/lower-right title geometry; middle content remains editable and may be freely laid out
+Post-export:
+- global `hongshi_report` copy: run `python3 <project_path>/templates/tools/apply_shadow_fixes.py <final-pptx>`
+- original fidelity project: run `python3 <template_project>/tools/apply_shadow_fixes.py <final-pptx>`
+Known source artifact:
+- inspect the chapter logo-card area for stray one-digit sample text such as black `1`; fix the template source if the artifact exists there
+```
+
+#### Requirements lock for `company-template`
+
+Before Step 4, lock these items in writing:
+
+- exact slide count and page sequence
+- canonical final PPTX filename
+- mandatory evidence image paths; verify by SHA256 and dimensions when possible
+- whether image generation is allowed, and for what; never fabricate operational screenshots, logos, or evidence images
+- forbidden subtitle/tagline/title-area text
+- required terms or labels that QA must find in the final deck
+
+Remove or quarantine stale outputs that can be mistaken for the current canonical deck.
+
+#### `free-design`
+
+Proceed directly to Step 4. Do NOT query `layouts_index.json`. Do NOT require template SVG coordinate checks, template-project artifacts, or template-specific post-export scripts.
+
+**Soft hint (non-blocking).** When `free-design` applies but content is an obvious strong match for an existing template (e.g., academic defense, government report, McKinsey-style deck) AND no template trigger fired, emit a single-sentence notice and continue without waiting:
 
 > Note: the library has a template `<name>` that matches this scenario closely. Say the word if you want to use it; otherwise I'll continue with free design.
 
@@ -155,13 +223,13 @@ Hint, not question — do NOT block. Skip entirely on weak/ambiguous match.
 
 > To create a new global template, read `workflows/create-template.md`
 
-**✅ Checkpoint — Default path proceeds to Step 4 without user interaction. If a template trigger fired, template files are copied before advancing.**
+**✅ Checkpoint — Mode is selected. `company-template` has a completed template audit + requirements lock; `free-design` proceeds without template-specific gates.**
 
 ---
 
 ### Step 4: Strategist Phase (MANDATORY — cannot be skipped)
 
-🚧 **GATE**: Step 3 complete; default free-design path taken, or (if triggered) template files copied into the project.
+🚧 **GATE**: Step 3 complete; `company-template` audit + requirements lock are complete, or `free-design` is selected.
 
 First, read the role definition:
 ```
@@ -264,6 +332,14 @@ Read references/executor-consultant-top.md # Top consulting style (MBB level)
 
 **Per-page spec_lock re-read (Mandatory)**: before **each** SVG page, `read_file <project_path>/spec_lock.md` and use only its colors / fonts / icons / images. Resists context-compression drift on long decks. See executor-base.md §2.1.
 
+**`company-template` generation discipline**:
+- Generate against the Step 3 page-type map; TOC, chapter divider, cover, and ending pages must preserve their template SVG geometry instead of hand-approximating the layout
+- Preserve fixed chrome regions exactly (header, logo, red strip, footer, lower-right title, and other audited fixed areas)
+- Keep editable content as native SVG/PPTX objects; do not use whole-slide screenshots as a shortcut
+- Required evidence images must use the locked local file paths; if evidence is unavailable, mark it unavailable rather than replacing it with fabricated proof
+- Do not add forbidden subtitles, taglines, or title-area helper text
+- Before export, inspect known artifact zones from the template audit, including the Hongshi chapter logo-card area for stray black one-digit text
+
 > ⚠️ **Main-agent only**: SVG generation MUST stay in the current main agent — page design depends on full upstream context. Do NOT delegate to sub-agents.
 > ⚠️ **Generation rhythm**: generate pages sequentially, one at a time, in the same continuous context. Do NOT batch (e.g., 5 per group).
 
@@ -298,6 +374,16 @@ python3 ${SKILL_DIR}/scripts/svg_quality_checker.py <project_path>
 🚧 **Image readiness GATE** (when Step 5 left ai rows in `Needs-Manual`): every expected file must exist at `project/images/<filename>` before running 7.1.
 
 > If files are missing: PAUSE, list the missing filenames, point the user to `images/image_prompts.md` (each `### Image N:` block is paste-ready for ChatGPT / Gemini / Midjourney) and the required placement `project/images/<filename>`. Resume Step 7.1 only after all expected files are in place. `finalize_svg.py` and `svg_to_pptx.py` do not detect missing files at this layer — proceeding with gaps produces a deck with broken image references.
+
+🚧 **`company-template` export order GATE**: Step 6 `svg_quality_checker.py <project_path>` must already be green before export. For template-bound decks, the effective order is:
+
+1. `python3 ${SKILL_DIR}/scripts/svg_quality_checker.py <project_path>`
+2. `python3 ${SKILL_DIR}/scripts/finalize_svg.py <project_path>`
+3. `python3 ${SKILL_DIR}/scripts/svg_to_pptx.py <project_path>`
+4. template-specific post-export script, when locked in Step 3; for Hongshi/Red Lion:
+   `python3 <project_path>/templates/tools/apply_shadow_fixes.py <final-pptx>` when using the copied `hongshi_report` global template, or `python3 <template_project>/tools/apply_shadow_fixes.py <final-pptx>` when using the original fidelity project directly
+
+`total_md_split.py` remains required before PPTX export when speaker notes exist; it does not replace the template-fidelity export order above.
 
 > ⚠️ Run the three sub-steps **one at a time** — each must complete successfully before the next.
 > ❌ **NEVER** combine them into a single code block or shell invocation.
@@ -344,6 +430,19 @@ Run the standalone [`generate-audio`](workflows/generate-audio.md) workflow. The
 Do NOT call `notes_to_audio.py` directly without going through the workflow — `--voice` / `--voice-id` is required and the workflow produces the locale/provider-aware recommendation that makes the choice meaningful.
 
 Full effect list, anchor logic, and limits: [`references/animations.md`](references/animations.md).
+
+#### Final QA for `company-template`
+
+Run QA against the final delivery PPTX, not an intermediate or stale export. Verify:
+
+- exact slide count and page-type sequence match the requirements lock
+- final PPTX contains native editable DrawingML objects, not whole-slide screenshots
+- required terms are present
+- forbidden subtitle/tagline/title-area text is absent
+- mandatory evidence images match locked files by SHA256 and dimensions when possible
+- TOC/chapter/ending pages preserve their template SVG geometry
+- Hongshi/Red Lion chapter logo-card area has no stray black one-digit artifact
+- QA report names the canonical final PPTX filename
 
 > ❌ **NEVER** substitute `cp` for `finalize_svg.py` — finalize performs multiple critical processing steps
 > ❌ **NEVER** force `-s output` for the legacy/preview pptx (PowerPoint's internal SVG parser drops icons and rounded corners). The default auto-split already gives native the high-fidelity source it needs without touching legacy.

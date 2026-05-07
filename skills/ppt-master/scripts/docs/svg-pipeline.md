@@ -9,10 +9,19 @@ These tools cover post-processing, SVG validation, speaker notes, recorded narra
 Run these steps in order:
 
 ```bash
+python3 scripts/svg_quality_checker.py <project_path>
 python3 scripts/total_md_split.py <project_path>
 python3 scripts/finalize_svg.py <project_path>
 python3 scripts/svg_to_pptx.py <project_path>
 ```
+
+For `company-template` decks, run any template-specific post-export command locked during template intake after `svg_to_pptx.py`. Example for the Hongshi/Red Lion fidelity project:
+
+```bash
+python3 projects/hs_company_template_fidelity_ppt169_20260506/tools/apply_shadow_fixes.py <final-pptx>
+```
+
+QA must point to the final post-processed PPTX, not an intermediate export.
 
 ## `finalize_svg.py`
 
@@ -32,8 +41,6 @@ Convert project SVGs into PPTX.
 
 ```bash
 python3 scripts/svg_to_pptx.py <project_path>
-python3 scripts/svg_to_pptx.py <project_path> --only native
-python3 scripts/svg_to_pptx.py <project_path> --only legacy
 python3 scripts/svg_to_pptx.py <project_path> --no-notes
 python3 scripts/svg_to_pptx.py <project_path> -t none
 python3 scripts/svg_to_pptx.py <project_path> --auto-advance 3
@@ -50,6 +57,8 @@ Behavior:
 - Explicit `-o/--output` keeps the legacy side-by-side `_svg.pptx` next to the chosen path and skips `backup/`
 - Recommended source directory: `svg_final/`
 - Speaker notes are embedded automatically unless `--no-notes` is used
+- `--only native` / `--only legacy` are diagnostic single-output modes only; do
+  not use them for normal PPT Master delivery because QA expects both outputs.
 - Recorded narration is opt-in:
   - `notes_to_audio.py` uses `edge-tts` by default, or a configured cloud TTS provider (`elevenlabs`, `minimax`, `qwen`, `cosyvoice`), and generates one audio file per slide into `audio/`
   - Narration text is read strictly from the matching `notes/*.md` file; the script only skips Markdown heading lines (`# ...`) and does not summarize, rewrite, or filter delivery notes

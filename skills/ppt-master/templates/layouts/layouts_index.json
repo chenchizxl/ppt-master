@@ -139,6 +139,24 @@
       "04_ending"
     ]
   },
+  "hongshi_report": {
+    "label": "Hongshi Report Template",
+    "summary": "For Hongshi / Red Lion internal reports, company progress briefings, APC or production-operation reviews, and fixed company-template decks.",
+    "keywords": [
+      "Hongshi",
+      "Red Lion",
+      "红狮",
+      "company report",
+      "fixed template"
+    ],
+    "pages": [
+      "01_cover",
+      "02_chapter",
+      "02_toc",
+      "03_content",
+      "04_ending"
+    ]
+  },
   "mckinsey": {
     "label": "McKinsey Style Template",
     "summary": "For Strategic consulting, executive briefings, investment analysis, business proposals.",

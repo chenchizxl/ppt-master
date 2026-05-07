@@ -21,8 +21,9 @@ User Input (PDF/DOCX/XLSX/URL/Markdown)
     ↓
 [Create Project] → project_manager.py init <project_name> --format <format>
     ↓
-[Template (optional)] — default: skip, proceed with free design
-    User names a template: copy template files into the project
+[Mode Routing] — company-template by default for company/brand/template-bound work; free-design only when explicit or unconstrained
+    Global template: copy template files into the project
+    Project template: audit template files, fixed chrome, editable regions, and post-export commands
     Need a new global template: use /create-template workflow separately
     ↓
 [Strategist] - Eight Confirmations & Design Specifications → design_spec.md + spec_lock.md
@@ -118,15 +119,15 @@ The architectural choice worth flagging: **viewBox is in pixels, not absolute un
 
 ---
 
-## Template System & Optional Path
+## Template System & Mode Routing
 
-Templates are **opt-in, not default**. The default Strategist flow is free design — AI invents the visual system from the source content alone. The template path activates only on explicit user trigger.
+The workflow routes to **company-template** by default for company/internal reporting tasks and any request that names a company, brand, template, reference PPTX/deck, report template, or fixed visual identity. In this mode, template files are strict geometry, chrome, post-processing, and QA sources.
 
-**Why default to free design.** Templates are floors that easily become ceilings: they lock the deck into the template's visual idioms regardless of how the content actually wants to be presented. Free-design layouts derive structure from the source content rather than imposing it from a fixed grammar, so the visual rhythm tracks the content rather than fighting it. Constrained mode is genuinely better in narrow cases (brand-locked decks, strongly-typed scenarios like academic defense or government report), so it stays available — but the AI doesn't proactively reach for it; the user does.
+**When to use free-design.** Free-design remains the explicit creative path when the user asks for visual freedom, says no template is needed, or there are no company/template constraints. Free-design layouts derive structure from the source content rather than imposing it from a fixed grammar, so the visual rhythm tracks the content rather than fighting it.
 
-**Soft-hint, not soft-prompt.** When the content is an obvious match for an existing template AND no trigger fired, Strategist emits a single non-blocking notice and continues with free design. The reason it's a hint rather than a question: blocking on every "you might want a template" prompt would erode the default pace of the flow, and the user can interrupt mid-stream anyway.
+**Soft-hint, not soft-prompt.** When free-design applies but the content is an obvious match for an existing global template, Strategist emits a single non-blocking notice and continues. The reason it's a hint rather than a question: blocking on every "you might want a template" prompt would erode the pace of the flow, and the user can interrupt mid-stream anyway.
 
-**Layouts are opt-in; charts and icons are not.** The asymmetry isn't an inconsistency — *layout* is what locks visual idiom (the floor/ceiling problem above), while charts and icons are reusable primitives that don't impose deck-wide style. Same `templates/` directory, different role in the visual contract.
+**Global layout lookup is mode-scoped; charts and icons are not.** The asymmetry isn't an inconsistency — *layout* is what locks visual idiom, while charts and icons are reusable primitives that don't impose deck-wide style. Same `templates/` directory, different role in the visual contract.
 
 ---
 

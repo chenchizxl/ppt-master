@@ -211,7 +211,7 @@ Outputs:
 
 `pages` is collected by globbing `*.svg` in the template directory, so `fidelity`-mode templates that include variant pages such as `03a_content_two_col` are listed automatically.
 
-`layouts_index.json` is the lightweight lookup used when a user explicitly opts into the template flow. The main workflow defaults to free design and does not read this file unless a template trigger fires (see `SKILL.md` Step 3). A template directory that has not been run through `register_template.py` will not be discoverable by that flow.
+`layouts_index.json` is the lightweight lookup used for global template selection in `company-template` mode (see `SKILL.md` Step 3). Project-level template directories can be used directly after template audit, but a new global template directory that has not been run through `register_template.py` will not be discoverable through this index.
 
 > **Recommended for new templates**: declare a YAML frontmatter block at the top of `design_spec.md`. The registrar prefers it over the §I table and lets you set `category`, `keywords`, `summary`, etc. without relying on prose extraction:
 >

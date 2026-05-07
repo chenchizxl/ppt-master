@@ -14,7 +14,12 @@ PPT Master 的"模板"是一份**结构 + 风格**的预设包：包含若干页
 
 ### 触发方式
 
-工作流**默认走自由设计**——不会主动问你要不要用模板。要进入模板流程，在对话里给出明确触发即可：
+工作流现在分两种模式：
+
+- **company-template**：公司/内部汇报的默认推荐路径。只要用户点名公司、品牌、模板、参考 PPTX/报告模板、固定视觉身份，或提供一个模板项目，就按模板约束执行。
+- **free-design**：用户明确要求创意自由、不使用模板，或任务没有任何公司/模板/品牌约束时使用。
+
+要进入全局模板库流程，可以在对话里给出明确触发：
 
 | 触发类型 | 例子 |
 |----------|------|
@@ -22,17 +27,31 @@ PPT Master 的"模板"是一份**结构 + 风格**的预设包：包含若干页
 | 风格类比 | "麦肯锡那种风格" / "Google style" / "学术答辩样式" |
 | 列清单 | "有哪些模板可以用？" |
 
-命中后，AI 会读取 [`templates/layouts/layouts_index.json`](../../skills/ppt-master/templates/layouts/layouts_index.json)，把对应模板的 SVG、`design_spec.md` 和素材复制到当前项目的 `templates/` 目录，再进入策略师阶段。
+命中全局模板后，AI 会读取 [`templates/layouts/layouts_index.json`](../../skills/ppt-master/templates/layouts/layouts_index.json)，把对应模板的 SVG、`design_spec.md`、可选的 `README.md` / `spec_lock.md` / `tools/` 和素材复制到当前项目的 `templates/` 目录，再进入策略师阶段。若用户提供的是项目级模板目录，则应先读取该项目的 `design_spec.md`、`spec_lock.md`、`svg_final/*_fidelity.svg` 和项目内后处理脚本，建立页面类型映射与固定 chrome 区域清单后再生成。
 
 ### 现有模板一览
 
-完整索引见 [`templates/layouts/README.md`](../../skills/ppt-master/templates/layouts/README.md)，按"品牌 / 通用 / 场景 / 政企 / 特殊"分类，每条都标注了主色和适用场景。当前共 21 套，覆盖麦肯锡、Google、Anthropic、招商银行、中国电建、中汽研、政府蓝/红、医学院、心理学、像素复古等。
+完整索引见 [`templates/layouts/README.md`](../../skills/ppt-master/templates/layouts/README.md)，按"品牌 / 通用 / 场景 / 政企 / 特殊"分类，每条都标注了主色和适用场景。当前覆盖麦肯锡、Google、Anthropic、Hongshi Report、招商银行、中国电建、中汽研、政府蓝/红、医学院、心理学、像素复古等。
 
 ### 自由设计 vs 模板
 
-自由设计不是"没有风格"，而是 AI 根据你的内容**为这一份 deck 现场设计**视觉系统；模板则是**沿用一套已经定型的结构和风格**。两条路都不会少做"设计"，区别只在于风格是即兴还是预设。
+自由设计不是"没有风格"，而是 AI 根据你的内容**为这一份 deck 现场设计**视觉系统；模板则是**沿用一套已经定型的结构和风格**。两条路都不会少做"设计"，区别只在于风格是即兴还是预设。对于已经提供模板项目的公司汇报，不允许悄悄退回自由设计或近似复刻。
 
 > 经验：内容方向明确、品牌或场景有强约束（咨询报告、政府汇报、答辩）→ 用模板。内容偏散文式、视觉氛围更重要（杂志风、纪录式叙事）→ 自由设计往往效果更好。
+
+### 公司模板项目的执行锁
+
+当用户给出项目级公司模板时，生成前必须先锁定：
+
+- 精确页数和页面顺序
+- 每类页面对应的模板 SVG
+- 固定 chrome 区域与可编辑内容区
+- 必须使用的证据图片路径；能做到时校验哈希和尺寸
+- 是否允许 AI 生成图片，以及仅允许用于哪些非证据插图
+- 禁止出现的副标题、标语、标题区辅助文案
+- 最终 PPTX 文件名和模板专属后处理命令
+
+红狮/Hongshi 示例：使用全局 `hongshi_report` 模板，或直接审计 `projects/hs_company_template_fidelity_ppt169_20260506/`。执行前读取 `design_spec.md`、`spec_lock.md`、`svg_final/01_cover_fidelity.svg`、`svg_final/02_toc_fidelity.svg`、`svg_final/03_chapter_fidelity.svg`、`svg_final/05_ending_fidelity.svg`；若使用 `hongshi_report`，导出后运行复制到项目内的 `templates/tools/apply_shadow_fixes.py <final-pptx>`，若直接使用 fidelity 项目，则运行该项目的 `tools/apply_shadow_fixes.py <final-pptx>`。QA 还要确认目录页、章节页、结束页没有近似手搓；章节 logo 卡片区域不能残留黑色 `1` 这类样例字。
 
 ---
 
