@@ -68,10 +68,25 @@ Directory-page digits inside red number squares must use `#FFFFFF`.
 | **Primary family** | Main Chinese text | Microsoft YaHei / 微软雅黑 |
 | **Title family** | Content page top title chrome | Microsoft YaHei, SimSun, sans-serif |
 | **Body family** | Body text | Microsoft YaHei, Calibri, sans-serif |
+| **Cover title size** | Cover main title | 28-32 pt target range |
+| **Cover meta size** | Cover reporter/date line | 14-16 pt target range |
+| **Directory title size** | `目 录` page title | 44 pt target |
+| **Directory item title** | TOC entry title | 24-28 pt target range |
+| **Chapter divider title** | Chapter page main title | 32-36 pt target range |
 | **Content title size** | Normal content page top title | 24-28 pt target range |
+| **Body copy size** | Normal middle-body text | 16-18 pt target range |
+| **Body subheading / table title** | Middle-body subheading or table title | 14-16 pt target range, bold |
+| **Compact table/body text** | Dense body or table cell text | 12-14 pt target range, regular |
 | **Footer small title** | Bottom-right `01 XXXXXX` pattern | Microsoft YaHei, bold, white, right-aligned |
 
 ## V. Page Structure
+
+### Cover Page
+
+- Main title uses Microsoft YaHei / 微软雅黑, 28-32 pt recommended.
+- Reporter/date metadata uses Microsoft YaHei / 微软雅黑, 14-16 pt recommended.
+- The right-side meeting photo is the group meeting image; do not replace it
+  with a subsidiary-company image unless explicitly requested.
 
 ### Fixed Chrome
 
@@ -86,9 +101,10 @@ Normal content pages preserve only the source template chrome:
 
 ### Flexible Body
 
-The middle content region is not constrained to the table layout. It may contain
-free text, image-text compositions, charts, diagrams, or tables when the actual
-content needs them. The content remains editable native SVG/PPTX objects.
+The reusable `03_content.svg` keeps the middle body blank. Generated decks may
+fill that region with free text, image-text compositions, charts, diagrams, or
+tables when the actual content needs them. The content remains editable native
+SVG/PPTX objects.
 
 ## VI. Page Roster
 
@@ -97,7 +113,7 @@ content needs them. The content remains editable native SVG/PPTX objects.
 | Cover | `01_cover.svg` | `svg_final/01_cover_fidelity.svg` | Opening title page |
 | Table of contents | `02_toc.svg` | `svg_final/02_toc_fidelity.svg` | Directory page with white digits on red squares |
 | Chapter divider | `02_chapter.svg` | `svg_final/03_chapter_fidelity.svg` | Chapter opening page |
-| Content sample | `03_content.svg` | `svg_final/04_table_fidelity.svg` | Table-heavy content sample; not mandatory for all body pages |
+| Content/body | `03_content.svg` | `svg_final/04_table_fidelity.svg` | Chrome-only body page derived from the table sample; middle body intentionally blank |
 | Ending | `04_ending.svg` | `svg_final/05_ending_fidelity.svg` | Closing / copyright page |
 
 ## VII. Layout Modes
@@ -160,6 +176,8 @@ on the final PPTX.
 - Directory-page red-square digits remain white.
 - Content pages preserve top/bottom chrome while allowing flexible middle-body
   layout.
+- Reusable SVG template pages do not contain visible bracketed instructional
+  rule text.
 - The final PPTX is native editable DrawingML, not whole-slide screenshots.
 - QA reports point to the final delivery PPTX, not an intermediate export.
 - Required evidence images are verified by hash and dimensions when possible.

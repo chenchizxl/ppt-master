@@ -25,8 +25,16 @@
 - body: 20
 - title: 42
 - subtitle: 24
+- cover_title_size_range: 28-32 pt
+- cover_meta_size_range: 14-16 pt
+- toc_title_size: 44 pt
+- toc_item_title_size_range: 24-28 pt
+- chapter_title_size_range: 32-36 pt
 - content_title_primary: 28
 - content_title_secondary: 24
+- body_text_size_range: 16-18 pt
+- body_subheading_table_title_size_range: 14-16 pt bold
+- body_small_table_text_size_range: 12-14 pt regular
 - small: 14
 - annotation: 13
 
@@ -37,7 +45,22 @@
 - top_right_logo: HONGSHI
 - bottom_footer: white-to-red gradient band
 - bottom_page_number_pattern: 01 XXXXXX
-- middle_body_rule: flexible; no required table/grid structure
+- middle_body_rule: flexible blank region; no required table/grid/sample text
+
+## cover_page_rules
+- cover_title_font: Microsoft YaHei / 微软雅黑
+- cover_title_size_range: 28-32 pt
+- cover_meta_font: Microsoft YaHei / 微软雅黑
+- cover_meta_size_range: 14-16 pt
+- right_photo_rule: use the group meeting image by default; do not replace with a subsidiary-company image unless explicitly requested
+
+## toc_chapter_rules
+- toc_title_font: Microsoft YaHei / 微软雅黑
+- toc_title_size: 44 pt
+- toc_item_title_font: Microsoft YaHei / 微软雅黑
+- toc_item_title_size_range: 24-28 pt
+- chapter_title_font: Microsoft YaHei / 微软雅黑
+- chapter_title_size_range: 32-36 pt
 
 ## shadow_rules
 - photo_shadow_filter: feDropShadow dx=3.396 dy=3.396 stdDeviation=3.204 flood=#000000 opacity=0.4

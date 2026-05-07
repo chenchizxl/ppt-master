@@ -34,9 +34,9 @@ as visual inspiration or silently fall back to free design.
 - `01_cover.svg`: cover page.
 - `02_toc.svg`: directory page.
 - `02_chapter.svg`: chapter divider.
-- `03_content.svg`: table-heavy content sample. It demonstrates one allowed
-  body layout; it is not the required middle-body structure for normal content
-  pages.
+- `03_content.svg`: chrome-only content/body page. It preserves the fixed
+  top/bottom Hongshi chrome and intentionally leaves the middle body blank for
+  each deck's editable content.
 - `04_ending.svg`: ending / copyright page.
 - `tools/apply_shadow_fixes.py`: project-local DrawingML post-process copied
   from the fidelity project.
@@ -44,6 +44,14 @@ as visual inspiration or silently fall back to free design.
 ## Template Rules
 
 - Directory page red-square digits `1` / `2` / `3` must stay white.
+- Cover page title text uses Microsoft YaHei / 微软雅黑, 28-32 pt recommended.
+  The reporter/date line uses Microsoft YaHei / 微软雅黑, 14-16 pt recommended.
+- The cover right-side meeting photo is the group meeting image; do not replace
+  it with a subsidiary-company image unless the user explicitly asks.
+- Directory page typography uses Microsoft YaHei / 微软雅黑: main `目 录` title
+  44 pt recommended, directory item titles 24-28 pt recommended.
+- Chapter divider typography uses Microsoft YaHei / 微软雅黑, with the main
+  chapter title 32-36 pt recommended.
 - Normal content pages lock only the top and bottom chrome:
   - top red strip, light-red accent, Microsoft YaHei / 微软雅黑 title hierarchy,
     top-right HONGSHI logo;
@@ -51,6 +59,9 @@ as visual inspiration or silently fall back to free design.
     page-number / small-title pattern as one right-aligned text element.
 - The middle content region stays flexible and editable. Use text, image-text
   layouts, diagrams, charts, or tables according to the actual page content.
+- Recommended middle-body typography: body copy 16-18 pt regular; subheadings
+  or table titles 14-16 pt bold; compact table/body small text 12-14 pt
+  regular.
 - Do not add subtitle, tagline, or extra title-area text unless the user's
   requirements explicitly allow it.
 - Inspect chapter/logo-card areas for stray one-digit sample text before
@@ -73,7 +84,7 @@ python3 skills/ppt-master/templates/layouts/hongshi_report/tools/apply_shadow_fi
 ```
 
 The current script is validated against the five-page fidelity slice sequence
-(`cover`, `toc`, `chapter`, `content/table sample`, `ending`). For decks with a
+(`cover`, `toc`, `chapter`, `content/body`, `ending`). For decks with a
 different slide sequence, adapt or replace the project-local post-process before
 calling the final deck complete, then verify picture/logo shadows and footer
 small-title geometry in the exported PPTX.
