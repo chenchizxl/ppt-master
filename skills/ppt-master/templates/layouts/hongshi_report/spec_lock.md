@@ -100,7 +100,8 @@
 - footer_small_title_text: 01 章节标题
 - footer_small_title_semantic: chapter number + chapter title
 - footer_small_title_style: Microsoft YaHei, bold, white, 24 pt source / 28.8 px normalized
-- footer_small_title_export_fix: native exporter estimates this right-aligned text box too narrowly; postprocess final PPTX to source-equivalent x=7764018 y=6366510 cx=4085844 cy=450971 EMU
+- footer_small_title_svg_anchor: right-aligned at x=1232.556 baseline y=699 px, optically centered in the bottom red footer band
+- footer_small_title_export_fix: native exporter estimates this right-aligned text box too narrowly; postprocess final PPTX to aligned x=7764018 y=6366510 cx=3976078 cy=450971 EMU with vertical anchor centered
 
 ## forbidden
 - Free redesign of source template geometry

@@ -61,7 +61,7 @@ FOOTER_TEXT_BOXES = {
         "text": "01 章节标题",
         "x": 7764018,
         "y": 6366510,
-        "cx": 4085844,
+        "cx": 3976078,
         "cy": 450971,
     },
 }
@@ -97,6 +97,7 @@ def _patch_footer_text_box(root: ET.Element, slide_number: int) -> int:
         body_pr = shape.find("p:txBody/a:bodyPr", NS)
         if body_pr is not None:
             body_pr.set("wrap", "none")
+            body_pr.set("anchor", "ctr")
             body_pr.set("lIns", "0")
             body_pr.set("tIns", "0")
             body_pr.set("rIns", "0")
